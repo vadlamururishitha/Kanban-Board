@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Kanban Board</title>
+
+    <link rel="stylesheet"
+        href="style.css">
+
+    <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="background"></div>
+
+    <header>
+
+        <div class="logo">
+
+            <h1>Kanban Board</h1>
+
+            <p>Organize • Track • Complete</p>
+
+        </div>
+
+        <div class="top-controls">
+
+            <input
+                type="text"
+                id="search"
+                placeholder="Search task...">
+
+            <button id="addTaskBtn">
+                + New Task
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <section class="dashboard">
+
+        <div class="card">
+
+            <h2 id="totalTasks">0</h2>
+            <span>Total Tasks</span>
+
+        </div>
+
+        <div class="card">
+
+            <h2 id="progressTasks">0</h2>
+            <span>In Progress</span>
+
+        </div>
+
+        <div class="card">
+
+            <h2 id="doneTasks">0</h2>
+            <span>Completed</span>
+
+        </div>
+
+    </section>
+
+
+
+    <section class="board">
+
+        <!-- Backlog -->
+
+        <div class="column"
+            data-column="backlog">
+
+            <div class="column-header">
+
+                <h2>📥 Backlog</h2>
+
+                <span class="count">0</span>
+
+            </div>
+
+            <div class="task-list"
+                id="backlog">
+
+            </div>
+
+        </div>
+
+
+        <!-- Ready -->
+
+        <div class="column"
+            data-column="ready">
+
+            <div class="column-header">
+
+                <h2>📋 Ready</h2>
+
+                <span class="count">0</span>
+
+            </div>
+
+            <div class="task-list"
+                id="ready">
+
+            </div>
+
+        </div>
+
+
+        <!-- Progress -->
+
+        <div class="column"
+            data-column="progress">
+
+            <div class="column-header">
+
+                <h2>⚡ In Progress</h2>
+
+                <span class="count">0</span>
+
+            </div>
+
+            <div class="task-list"
+                id="progress">
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Review -->
+
+        <div class="column"
+            data-column="review">
+
+            <div class="column-header">
+
+                <h2>👀 Review</h2>
+
+                <span class="count">0</span>
+
+            </div>
+
+            <div class="task-list"
+                id="review">
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Testing -->
+
+        <div class="column"
+            data-column="testing">
+
+            <div class="column-header">
+
+                <h2>🧪 Testing</h2>
+
+                <span class="count">0</span>
+
+            </div>
+
+            <div class="task-list"
+                id="testing">
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Done -->
+
+        <div class="column"
+            data-column="done">
+
+            <div class="column-header">
+
+                <h2>✅ Done</h2>
+
+                <span class="count">0</span>
+
+            </div>
+
+            <div class="task-list"
+                id="done">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+
+    <!-- Popup -->
+
+    <div class="modal"
+        id="taskModal">
+
+        <div class="modal-content">
+
+            <h2>Create Task</h2>
+
+            <input
+                id="title"
+                type="text"
+                placeholder="Task Title">
+
+            <textarea
+                id="description"
+                placeholder="Task Description"></textarea>
+
+            <select id="priority">
+
+                <option value="High">High Priority</option>
+
+                <option value="Medium">Medium Priority</option>
+
+                <option value="Low">Low Priority</option>
+
+            </select>
+
+            <input
+                id="dueDate"
+                type="date">
+
+            <div class="buttons">
+
+                <button id="saveTask">
+                    Save
+                </button>
+
+                <button id="cancelTask">
+                    Cancel
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
